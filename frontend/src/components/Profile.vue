@@ -29,7 +29,7 @@
             <div class="meta-divider"></div>
 
             <div class="meta-section session-section">
-              <span class="card-label">Active Session</span>
+              <span class="card-label">Best Streak of Sessions</span>
               
               <div class="session-value-wrapper">
                 <img 
