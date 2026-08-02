@@ -65,6 +65,17 @@ async function handleActiveUserSession(
     });
 
     if (!activeSession) {
+      const now = new Date();
+      await prisma.session.updateMany({
+        where: {
+          userId: userId,
+          endAt: null,
+        },
+        data: {
+          endAt: now,
+        },
+      });
+
       console.log(
         `🎬 [Session Started] Creating new session for ${gameName} (User: ${userId})`,
       );
@@ -73,7 +84,7 @@ async function handleActiveUserSession(
         data: {
           userId: userId,
           gameId: gameInfo.id,
-          startAt: new Date(),
+          startAt: now,
           endAt: null,
         },
       });
@@ -204,18 +215,16 @@ export const initPlaytimeCron = () => {
         const username = localUser?.displayName || player.personaname;
 
         if (player.gameid) {
-          // 🎮 1. User is currently playing a game
           console.log(
             `🎮 [Active] ${username} is currently playing: "${player.gameextrainfo}"`,
           );
 
           await handleActiveUserSession(
-            localUser.id, // userId: string
-            Number(player.gameid), // activeGameId: number
-            player.gameextrainfo, // gameName: string
+            localUser.id,
+            Number(player.gameid),
+            player.gameextrainfo,
           );
         } else {
-          // 💤 2. User is not playing any game
           await handleInactiveUserSession(localUser.id);
         }
       }

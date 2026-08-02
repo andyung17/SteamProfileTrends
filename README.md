@@ -28,8 +28,9 @@ Python, Node.js, PostgreSQL, React, Steam Web API
 ## Roadmap
 - [x] Steam OAuth integration
 - [x] Playtime polling service
-- [ ] Genre-weighting algorithm
 - [x] Dashboard charts
+- [ ] Wishlists
+- [ ] Genre-weighting algorithm
 - [ ] Recommendation engine
 - [ ] Integration Testing
 - [ ] Deployment
