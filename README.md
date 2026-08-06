@@ -1,7 +1,7 @@
-# SteamProfileTrends — Historical Playtime & Genre Recommendation Dashboard
+# SteamProfileAnalytics — Historical Playtime & Genre Recommendation Dashboard
 
 ## Overview
-SteamTrends tracks a user's Steam playtime over time (Steam's API only exposes
+SteamProfileAnalytics tracks a user's Steam playtime over time (Steam's API only exposes
 current totals, not history), builds genre-weighted play patterns, and
 recommends games based on those trends.
 
